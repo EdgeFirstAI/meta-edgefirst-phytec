@@ -5,3 +5,9 @@
 # was never meant for; here the append is scoped to this recipe by definition.
 
 IMAGE_INSTALL:append = " packagegroup-edgefirst-phytec"
+
+# A boot splash on the panel. The display stack itself is already present:
+# packagegroup-edgefirst-graphics carries weston, and weston.service is
+# socket-activated, so it is "inactive" until a client connects rather than
+# needing to be enabled.
+IMAGE_FEATURES += "splash"
