@@ -45,3 +45,16 @@ RDEPENDS:${PN}:append:mx95-nxp-bsp = " \
     packagegroup-camera \
     phycam-imx95-dewarp-configs \
 "
+
+# Kinara Ara-2. The accelerator is an add-in card rather than part of the SoC,
+# so both boards carry the runtime and neither needs it present: activation is
+# by udev on the PCIe and USB vendor ids, so a board with no card fitted never
+# starts it. Which runtime packaging is installed follows the release line --
+# NXP's from meta-imx-ml on i.MX 95, the Kinara SDK on i.MX 8M Plus -- and
+# edgefirst-ara2 works with either.
+#
+# Guarded so this layer still builds without meta-kinara, which is not a
+# declared dependency.
+RDEPENDS:${PN} += " \
+    ${@bb.utils.filter('BBFILE_COLLECTIONS', 'meta-kinara', d) and 'packagegroup-kinara' or ''} \
+"
