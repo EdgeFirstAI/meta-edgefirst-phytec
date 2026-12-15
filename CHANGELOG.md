@@ -7,6 +7,7 @@ All notable changes to the `meta-edgefirst-phytec` Yocto layer are documented he
 ### Layer Changes
 
 - The layer moves to `imx/`, collection `edgefirst-phytec-imx`, and depends on `meta-edgefirst-imx`. The DHCP client identifier drop-in and the Weston PipeWire removal moved to `meta-edgefirst` and `meta-edgefirst-imx`, and `make-edgefirst-ca.sh` to the `meta-edgefirst` repository.
+- The `imx/` layer depends on `meta-edgefirst-imx/ara2`, which provides NXP's Ara-2 runtime 3.0 that the image installs.
 - The i.MX 95 kernel takes the Neutron patches through `linux-edgefirst-neutron.inc`, which adds the remoteproc probe race fix to the mailbox handshake.
 - `packagegroup-edgefirst-phytec` installs NXP's Ara-2 runtime 3.0 instead of `meta-kinara`'s packagegroup.
 - The `packagegroup-edgefirst-gstreamer` append applies only with the `edgefirst-gstreamer` layer.
